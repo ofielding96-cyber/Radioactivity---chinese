@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCSE Radioactivity 放射性 | AQA Physics 4.4</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080f;--surface:rgba(7,10,22,0.93);
+  --f-green:#4ade80;--f-blue:#60a5fa;--f-orange:#fb923c;
+  --f-red:#f87171;--f-purple:#c084fc;--f-yellow:#fde047;--f-teal:#2dd4bf;
+  --border:rgba(74,222,128,0.2);--text:#eef2f8;--muted:rgba(238,242,248,0.48);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(192,132,252,0.07) 0%,transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(96,165,250,0.06) 0%,transparent 50%),radial-gradient(ellipse at 55% 90%,rgba(74,222,128,0.04) 0%,transparent 40%);pointer-events:none;z-index:0;}
+.container{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px 80px;}
+
+header{text-align:center;padding:50px 20px 35px;}
+.header-badge{display:inline-block;background:rgba(192,132,252,0.1);border:1px solid var(--f-purple);color:var(--f-purple);font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:3px;padding:5px 16px;border-radius:20px;margin-bottom:18px;text-transform:uppercase;}
+h1{font-family:'Orbitron',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;background:linear-gradient(135deg,var(--f-purple),var(--f-blue),var(--f-teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:10px;}
+.subtitle-cn{font-size:1.5rem;color:rgba(238,242,248,0.55);font-weight:300;letter-spacing:5px;margin-bottom:6px;}
+.subtitle-en{font-family:'Space Mono',monospace;font-size:0.75rem;color:rgba(238,242,248,0.35);letter-spacing:2px;}
+
+.nav-tabs{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:26px 0;}
+.tab-btn{background:rgba(7,10,22,0.8);border:1px solid var(--border);color:var(--muted);padding:9px 16px;border-radius:30px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;transition:all 0.3s;white-space:nowrap;}
+.tab-btn:hover,.tab-btn.active{background:rgba(192,132,252,0.1);border-color:var(--f-purple);color:var(--f-purple);box-shadow:0 0 18px rgba(192,132,252,0.15);}
+.tab-btn .cn{display:block;font-size:0.65rem;opacity:0.65;margin-top:2px;}
+
+.section{display:none;animation:fadeIn 0.35s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-title{font-family:'Orbitron',sans-serif;font-size:1.2rem;color:var(--f-purple);margin-bottom:5px;display:flex;align-items:center;gap:10px;}
+.section-title::before{content:'';width:4px;height:22px;background:var(--f-purple);border-radius:2px;display:inline-block;}
+.section-cn{color:var(--muted);font-size:0.88rem;margin-bottom:20px;padding-left:14px;}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:13px;margin-top:16px;}
+.concept-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px;cursor:pointer;transition:all 0.3s;overflow:hidden;}
+.concept-card:hover{border-color:var(--f-purple);box-shadow:0 0 22px rgba(192,132,252,0.1);transform:translateY(-2px);}
+.concept-card.expanded{border-color:var(--f-blue);box-shadow:0 0 22px rgba(96,165,250,0.1);}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.card-icon{font-size:1.65rem;line-height:1;}
+.card-terms{flex:1;}
+.term-en{font-family:'Space Mono',monospace;font-size:0.88rem;color:var(--f-yellow);font-weight:700;}
+.term-cn{font-size:1rem;color:var(--text);margin-top:3px;}
+.term-pinyin{font-size:0.7rem;color:var(--muted);font-style:italic;margin-top:1px;}
+.expand-arrow{color:var(--muted);font-size:0.72rem;transition:transform 0.3s;margin-top:4px;}
+.concept-card.expanded .expand-arrow{transform:rotate(180deg);}
+.card-body{display:none;margin-top:13px;padding-top:13px;border-top:1px solid rgba(192,132,252,0.1);}
+.concept-card.expanded .card-body{display:block;}
+.def-en{font-size:0.82rem;color:rgba(238,242,248,0.8);line-height:1.6;margin-bottom:8px;}
+.def-cn{font-size:0.82rem;color:rgba(96,165,250,0.85);line-height:1.7;background:rgba(96,165,250,0.05);padding:8px 11px;border-radius:6px;border-left:2px solid var(--f-blue);}
+.key-fact{margin-top:8px;font-size:0.74rem;color:var(--f-yellow);font-family:'Space Mono',monospace;}
+.ht-badge{display:inline-block;font-size:0.62rem;font-family:'Space Mono',monospace;padding:2px 6px;border-radius:7px;background:rgba(192,132,252,0.12);border:1px solid rgba(192,132,252,0.3);color:var(--f-purple);margin-left:5px;vertical-align:middle;}
+
+/* DIAGRAMS */
+.fbd-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:16px;}
+.fbd-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.fbd-tab{background:rgba(7,10,22,0.8);border:1px solid var(--border);color:var(--muted);padding:8px 15px;border-radius:20px;cursor:pointer;font-size:0.79rem;transition:all 0.3s;}
+.fbd-tab:hover,.fbd-tab.active{background:rgba(192,132,252,0.1);border-color:var(--f-purple);color:var(--f-purple);}
+.fbd-tab .cn{font-size:0.63rem;display:block;opacity:0.65;}
+.fbd-diagram{display:none;}
+.fbd-diagram.active{display:block;animation:fadeIn 0.25s ease;}
+.fbd-info{margin-top:14px;padding:13px 17px;background:rgba(96,165,250,0.05);border:1px solid rgba(96,165,250,0.16);border-radius:9px;}
+.fbd-title{font-family:'Space Mono',monospace;color:var(--f-yellow);font-size:0.8rem;margin-bottom:5px;}
+.fbd-rule{font-size:0.82rem;color:rgba(238,242,248,0.8);line-height:1.6;margin-bottom:3px;}
+
+/* EQUATIONS */
+.eq-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:21px 24px;margin-bottom:13px;}
+.eq-name{font-size:0.98rem;color:var(--text);margin-bottom:3px;}
+.eq-name-cn{font-size:0.82rem;color:var(--muted);margin-bottom:11px;}
+.eq-formula{font-family:'Space Mono',monospace;font-size:1.35rem;color:var(--f-yellow);text-align:center;padding:15px;background:rgba(253,224,71,0.05);border-radius:8px;margin:11px 0;letter-spacing:1px;}
+.eq-badge{display:inline-block;font-size:0.65rem;font-family:'Space Mono',monospace;padding:2px 7px;border-radius:8px;margin-left:7px;vertical-align:middle;}
+.eq-badge.recall{background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.35);color:var(--f-red);}
+.eq-badge.given{background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.28);color:var(--f-green);}
+.eq-vars{font-size:0.8rem;color:rgba(238,242,248,0.7);line-height:1.9;}
+.eq-vars span{color:var(--f-blue);font-family:'Space Mono',monospace;}
+.worked-ex{margin-top:13px;padding:13px 15px;background:rgba(45,212,191,0.05);border:1px solid rgba(45,212,191,0.18);border-radius:7px;}
+.we-title{font-size:0.7rem;font-family:'Space Mono',monospace;color:var(--f-teal);letter-spacing:1px;margin-bottom:7px;}
+.we-body{font-size:0.8rem;color:rgba(238,242,248,0.8);line-height:1.8;}
+.we-body .step{color:var(--f-teal);font-family:'Space Mono',monospace;}
+.we-cn{font-size:0.78rem;color:rgba(45,212,191,0.6);margin-top:5px;line-height:1.6;}
+.spec-ref{font-size:0.65rem;font-family:'Space Mono',monospace;color:var(--muted);margin-bottom:11px;}
+
+/* GLOSSARY */
+.search-box{width:100%;padding:11px 20px;background:rgba(7,10,22,0.8);border:1px solid var(--border);border-radius:30px;color:var(--text);font-family:'Noto Sans SC',sans-serif;font-size:0.87rem;outline:none;margin-bottom:17px;transition:border-color 0.3s;}
+.search-box:focus{border-color:var(--f-purple);}
+.search-box::placeholder{color:rgba(238,242,248,0.3);}
+.glossary-table{width:100%;border-collapse:collapse;}
+.glossary-table th{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--f-purple);text-align:left;padding:10px 13px;border-bottom:1px solid rgba(192,132,252,0.15);letter-spacing:1px;text-transform:uppercase;}
+.glossary-table td{padding:10px 13px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;}
+.glossary-table tr:hover td{background:rgba(192,132,252,0.03);}
+.gl-en{font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--f-yellow);}
+.gl-cn{font-size:0.93rem;color:var(--text);margin:2px 0;}
+.gl-py{font-size:0.7rem;color:var(--muted);font-style:italic;}
+.gl-def{font-size:0.78rem;color:rgba(238,242,248,0.7);line-height:1.5;}
+.gl-def-cn{font-size:0.78rem;color:rgba(96,165,250,0.62);line-height:1.6;}
+
+/* QUIZ */
+.quiz-container{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:27px;margin-top:16px;}
+.quiz-progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:21px;}
+.progress-bar{flex:1;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin:0 13px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--f-purple),var(--f-blue));border-radius:2px;transition:width 0.5s ease;}
+.progress-text{font-family:'Space Mono',monospace;font-size:0.76rem;color:var(--muted);}
+.score-display{font-family:'Orbitron',sans-serif;font-size:0.86rem;color:var(--f-yellow);}
+.question-box{text-align:center;margin-bottom:20px;}
+.question-text{font-size:1.08rem;line-height:1.6;color:var(--text);margin-bottom:5px;}
+.question-cn{font-size:0.86rem;color:rgba(96,165,250,0.6);}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.option-btn{background:rgba(7,10,22,0.8);border:1px solid rgba(238,242,248,0.12);color:var(--text);padding:12px 13px;border-radius:10px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;font-size:0.81rem;text-align:left;transition:all 0.3s;line-height:1.5;}
+.option-btn:hover:not(:disabled){border-color:var(--f-purple);background:rgba(192,132,252,0.06);}
+.option-btn.correct{border-color:var(--f-green);background:rgba(74,222,128,0.08);color:var(--f-green);}
+.option-btn.wrong{border-color:var(--f-red);background:rgba(248,113,113,0.08);color:var(--f-red);}
+.feedback-box{padding:12px 17px;border-radius:9px;font-size:0.86rem;line-height:1.6;display:none;margin-bottom:12px;}
+.feedback-box.show{display:block;}
+.feedback-box.correct{background:rgba(74,222,128,0.07);border:1px solid var(--f-green);color:var(--f-green);}
+.feedback-box.wrong{background:rgba(248,113,113,0.07);border:1px solid var(--f-red);color:var(--f-red);}
+.next-btn{display:none;width:100%;padding:12px;background:linear-gradient(135deg,var(--f-purple),var(--f-blue));border:none;border-radius:10px;color:#070a0f;font-family:'Orbitron',sans-serif;font-size:0.86rem;cursor:pointer;font-weight:700;transition:all 0.3s;}
+.next-btn.show{display:block;}
+.next-btn:hover{opacity:0.9;transform:translateY(-1px);box-shadow:0 5px 18px rgba(192,132,252,0.25);}
+.quiz-result{text-align:center;padding:26px;display:none;}
+.quiz-result.show{display:block;}
+.result-score{font-family:'Orbitron',sans-serif;font-size:2.7rem;background:linear-gradient(135deg,var(--f-yellow),var(--f-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;}
+.result-msg{font-size:1.03rem;margin-bottom:4px;}
+.result-cn{font-size:0.86rem;color:var(--muted);margin-bottom:20px;}
+.restart-btn{padding:10px 26px;background:transparent;border:1px solid var(--f-purple);color:var(--f-purple);border-radius:30px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.8rem;transition:all 0.3s;}
+.restart-btn:hover{background:rgba(192,132,252,0.08);}
+
+/* DECAY TABLE */
+.decay-table{width:100%;border-collapse:collapse;margin-top:16px;}
+.decay-table th{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--f-purple);padding:10px 12px;border-bottom:1px solid rgba(192,132,252,0.2);text-align:left;letter-spacing:1px;}
+.decay-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.82rem;vertical-align:top;}
+.decay-table tr:hover td{background:rgba(192,132,252,0.03);}
+.alpha-cell{color:#fb923c;}
+.beta-cell{color:#60a5fa;}
+.gamma-cell{color:#c084fc;}
+
+@media(max-width:600px){.options-grid{grid-template-columns:1fr;}.cards-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="header-badge">GCSE Physics · Year 11 · AQA 4.4 · Higher Tier</div>
+  <h1>RADIOACTIVITY</h1>
+  <div class="subtitle-cn">放射性</div>
+  <div class="subtitle-en">Interactive Bilingual Revision Resource · Higher Tier · 互动双语复习资源（高级）</div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab(event,'concepts')">Key Concepts<span class="cn">核心概念</span></button>
+  <button class="tab-btn" onclick="showTab(event,'diagrams')">Radiation Diagrams<span class="cn">辐射图</span></button>
+  <button class="tab-btn" onclick="showTab(event,'decaytable')">Decay Types<span class="cn">衰变类型</span></button>
+  <button class="tab-btn" onclick="showTab(event,'equations')">Equations<span class="cn">公式</span></button>
+  <button class="tab-btn" onclick="showTab(event,'glossary')">Glossary<span class="cn">词汇表</span></button>
+  <button class="tab-btn" onclick="showTab(event,'quiz')">Quiz<span class="cn">测验</span></button>
+</nav>
+
+<!-- ══ CONCEPTS ══ -->
+<div class="section active" id="section-concepts">
+  <div class="section-title">Key Concepts</div>
+  <div class="section-cn">核心概念 — Click each card to expand · 点击卡片展开</div>
+
+  <div style="background:rgba(192,132,252,0.07);border:1px solid rgba(192,132,252,0.2);border-radius:10px;padding:11px 17px;margin-bottom:16px;font-size:0.8rem;color:rgba(238,242,248,0.62);line-height:1.6;">
+    ☢️ <strong style="color:var(--f-purple)">AQA Higher Tier 4.4</strong> — Radioactivity covers atomic structure, nuclear radiation, half-life, nuclear equations and uses of radiation. Higher Tier adds <span class="ht-badge">HT</span> content: nuclear equations with mass/atomic numbers, activity calculations and the nuclear model's history.<br>
+    <span style="font-size:0.76rem;color:rgba(192,132,252,0.55)">放射性章节涵盖原子结构、核辐射、半衰期、核方程及辐射用途。高级内容包含：含质量数/原子序数的核方程、放射性活度计算及核模型历史。</span>
+  </div>
+
+  <div class="cards-grid">
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">⚛️</div>
+        <div class="card-terms">
+          <div class="term-en">The Atom</div>
+          <div class="term-cn">原子</div>
+          <div class="term-pinyin">yuán zǐ</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">An atom has a tiny, dense, positively charged nucleus at its centre, surrounded by electrons in shells. The nucleus contains protons (positive) and neutrons (neutral). Atoms are mostly empty space — the nucleus is ~10,000× smaller than the atom.</div>
+        <div class="def-cn">原子中心有一个极小、致密、带正电的原子核，周围是电子层中的电子。原子核由质子（正电）和中子（中性）组成。原子大部分是空的——原子核约比原子小10,000倍。</div>
+        <div class="key-fact">▸ Proton = +1, Neutron = 0, Electron = −1</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🔢</div>
+        <div class="card-terms">
+          <div class="term-en">Mass Number &amp; Atomic Number</div>
+          <div class="term-cn">质量数与原子序数</div>
+          <div class="term-pinyin">zhì liàng shù yǔ yuán zǐ xù shù</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Atomic number (Z) = number of protons. This defines the element. Mass number (A) = protons + neutrons. Number of neutrons = A − Z. In a neutral atom, electrons = protons.</div>
+        <div class="def-cn">原子序数（Z）=质子数，决定元素种类。质量数（A）=质子数+中子数。中子数=A−Z。在中性原子中，电子数=质子数。</div>
+        <div class="key-fact">▸ Written as: ᴬ_Z X (mass number top, atomic number bottom)</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🧩</div>
+        <div class="card-terms">
+          <div class="term-en">Isotopes</div>
+          <div class="term-cn">同位素</div>
+          <div class="term-pinyin">tóng wèi sù</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons. They have the same chemical properties but different mass numbers. Some isotopes are unstable and radioactive.</div>
+        <div class="def-cn">同位素是同一元素的原子，质子数相同但中子数不同。化学性质相同，但质量数不同。某些同位素不稳定，具有放射性。</div>
+        <div class="key-fact">▸ e.g. Carbon-12 (⁶C) and Carbon-14 (⁶C) — same Z, different A</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">☢️</div>
+        <div class="card-terms">
+          <div class="term-en">Radioactive Decay</div>
+          <div class="term-cn">放射性衰变</div>
+          <div class="term-pinyin">fàng shè xìng shuāi biàn</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Unstable nuclei emit radiation to become more stable. This process is spontaneous and random — it cannot be sped up, slowed down, or predicted for any individual nucleus. It is not affected by temperature, pressure or chemical state.</div>
+        <div class="def-cn">不稳定的原子核通过发射辐射来变得更稳定。这一过程是自发且随机的——不能被加速、减慢，也无法预测单个原子核何时衰变。不受温度、压力或化学状态影响。</div>
+        <div class="key-fact">▸ Key word: RANDOM and SPONTANEOUS 随机且自发</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🔴</div>
+        <div class="card-terms">
+          <div class="term-en">Alpha (α) Radiation</div>
+          <div class="term-cn">阿尔法（α）辐射</div>
+          <div class="term-pinyin">ā ěr fǎ fú shè</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">An alpha particle consists of 2 protons and 2 neutrons (identical to a helium-4 nucleus). It has a charge of +2. Alpha is the most ionising but least penetrating radiation — stopped by a few cm of air or a sheet of paper.</div>
+        <div class="def-cn">阿尔法粒子由2个质子和2个中子组成（与氦-4核相同）。电荷为+2。阿尔法是电离能力最强但穿透力最弱的辐射——可被几厘米空气或一张纸阻挡。</div>
+        <div class="key-fact">▸ Mass number decreases by 4; Atomic number decreases by 2</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🔵</div>
+        <div class="card-terms">
+          <div class="term-en">Beta (β) Radiation</div>
+          <div class="term-cn">贝塔（β）辐射</div>
+          <div class="term-pinyin">bèi tǎ fú shè</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">A beta particle is a fast-moving electron emitted from the nucleus when a neutron turns into a proton. Charge = −1. Moderately ionising and penetrating — stopped by a few mm of aluminium. In beta-plus decay (HT), a proton turns into a neutron and a positron is emitted.</div>
+        <div class="def-cn">贝塔粒子是当中子转变为质子时从原子核射出的高速电子。电荷=−1。电离和穿透能力居中——可被几毫米铝板阻挡。在β+衰变（高级）中，质子转变为中子并发射正电子。</div>
+        <div class="key-fact">▸ Mass number unchanged; Atomic number increases by 1 (β⁻)</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">💜</div>
+        <div class="card-terms">
+          <div class="term-en">Gamma (γ) Radiation</div>
+          <div class="term-cn">伽马（γ）辐射</div>
+          <div class="term-pinyin">qié mǎ fú shè</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Gamma radiation is a high-frequency electromagnetic wave emitted from the nucleus. It has no mass and no charge. It is the least ionising but most penetrating — reduced (but never completely stopped) by thick lead or several metres of concrete.</div>
+        <div class="def-cn">伽马辐射是从原子核发射的高频电磁波。无质量，无电荷。电离能力最弱但穿透力最强——可被厚铅板或数米混凝土削弱（但无法完全阻挡）。</div>
+        <div class="key-fact">▸ No change to mass number or atomic number — just releases energy</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">⏱️</div>
+        <div class="card-terms">
+          <div class="term-en">Half-Life</div>
+          <div class="term-cn">半衰期</div>
+          <div class="term-pinyin">bàn shuāi qī</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">The half-life of a radioactive isotope is the time taken for half the radioactive nuclei (or the count rate/activity) in a sample to decay. It is constant for a given isotope regardless of sample size.</div>
+        <div class="def-cn">放射性同位素的半衰期是样品中放射性核（或计数率/活度）减少到一半所需的时间。对于特定同位素，半衰期是恒定的，与样品大小无关。</div>
+        <div class="key-fact">▸ After n half-lives, amount remaining = initial × (½)ⁿ</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">📉</div>
+        <div class="card-terms">
+          <div class="term-en">Activity &amp; Count Rate</div>
+          <div class="term-cn">放射性活度与计数率</div>
+          <div class="term-pinyin">fàng shè xìng huó dù yǔ jì shù lǜ</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Activity (A) is the number of nuclear decays per second. Unit: Becquerel (Bq). Count rate is the number of counts recorded per second by a Geiger-Müller tube — it is proportional to activity. Both decrease over time following the half-life pattern.</div>
+        <div class="def-cn">放射性活度（A）是每秒发生核衰变的次数，单位：贝可勒尔（Bq）。计数率是盖革-穆勒管每秒记录的计数——与活度成正比。两者都随时间按半衰期规律递减。</div>
+        <div class="key-fact">▸ 1 Bq = 1 decay per second 每秒一次衰变</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🧬</div>
+        <div class="card-terms">
+          <div class="term-en">Irradiation vs Contamination</div>
+          <div class="term-cn">辐照与污染</div>
+          <div class="term-pinyin">fú zhào yǔ wū rǎn</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Irradiation: exposure to radiation from an external source. Stops when you move away. Contamination: radioactive material is deposited on or inside the body. Continues to emit radiation from close range. Contamination is generally more dangerous for the same dose.</div>
+        <div class="def-cn">辐照：来自外部放射源的辐射暴露，离开后即停止。污染：放射性物质沉积在体内或体表，持续从近距离发射辐射。相同剂量下，污染通常更危险。</div>
+        <div class="key-fact">▸ Alpha is most dangerous when contamination occurs (highly ionising at close range)</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🏥</div>
+        <div class="card-terms">
+          <div class="term-en">Uses of Radiation</div>
+          <div class="term-cn">辐射的应用</div>
+          <div class="term-pinyin">fú shè de yìng yòng</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Medical: gamma from Technetium-99m used as a medical tracer; gamma used in radiotherapy to destroy cancer cells. Industrial: beta used to monitor paper/aluminium thickness. Archaeological: carbon-14 used in radiocarbon dating. Smoke detectors use alpha emitters.</div>
+        <div class="def-cn">医疗：锝-99m的伽马射线用作医学示踪剂；伽马射线用于放射治疗以杀灭癌细胞。工业：贝塔粒子用于监测纸张/铝板厚度。考古：碳-14用于放射性碳定年。烟雾探测器使用阿尔法发射体。</div>
+        <div class="key-fact">▸ Gamma used in medicine (most penetrating); alpha in smoke detectors (most ionising)</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">⚡</div>
+        <div class="card-terms">
+          <div class="term-en">Nuclear Fission <span class="ht-badge">HT</span></div>
+          <div class="term-cn">核裂变</div>
+          <div class="term-pinyin">hé liè biàn</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Fission is the splitting of a large unstable nucleus (e.g. U-235 or Pu-239) into two smaller nuclei, releasing energy and 2–3 neutrons. These neutrons can trigger further fissions — a chain reaction. Controlled in nuclear reactors; uncontrolled in nuclear weapons.</div>
+        <div class="def-cn">裂变是大型不稳定原子核（如铀-235或钚-239）分裂为两个较小原子核，同时释放能量和2–3个中子。这些中子可引发进一步裂变——链式反应。在核反应堆中受控进行；在核武器中不受控制。</div>
+        <div class="key-fact">▸ Induced by a thermal (slow) neutron hitting the nucleus 慢中子引发</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">☀️</div>
+        <div class="card-terms">
+          <div class="term-en">Nuclear Fusion <span class="ht-badge">HT</span></div>
+          <div class="term-cn">核聚变</div>
+          <div class="term-pinyin">hé jù biàn</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Fusion is the joining of two light nuclei (e.g. hydrogen isotopes deuterium and tritium) to form a heavier nucleus, releasing large amounts of energy. This is the process that powers stars. Requires extremely high temperatures (~10⁷ K) and pressures to overcome electrostatic repulsion.</div>
+        <div class="def-cn">聚变是两个轻原子核（如氢的同位素氘和氚）结合形成更重的原子核，同时释放大量能量。这是恒星能量的来源。需要极高温度（约10⁷K）和压力来克服静电排斥。</div>
+        <div class="key-fact">▸ Fusion releases more energy per kg of fuel than fission 每千克燃料释放更多能量</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🔬</div>
+        <div class="card-terms">
+          <div class="term-en">The Nuclear Model <span class="ht-badge">HT</span></div>
+          <div class="term-cn">核模型</div>
+          <div class="term-pinyin">hé mó xíng</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Before Rutherford: Thomson's "plum pudding" model — electrons embedded in positive charge. After Rutherford's gold foil experiment (1909): most alpha particles passed through, some deflected, a few bounced back → nuclear model with a tiny, dense, positive nucleus. Bohr later proposed electron shells.</div>
+        <div class="def-cn">卢瑟福之前：汤姆森的"葡萄干布丁"模型——电子嵌入正电荷中。卢瑟福金箔实验（1909年）后：大多数阿尔法粒子穿透，部分偏转，少数反弹→核模型：具有极小、致密、带正电的原子核。玻尔后来提出了电子壳层模型。</div>
+        <div class="key-fact">▸ Key evidence: some alpha particles scattered back at large angles 大角度散射</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ DIAGRAMS ══ -->
+<div class="section" id="section-diagrams">
+  <div class="section-title">Radiation Diagrams</div>
+  <div class="section-cn">辐射图示 — Click tabs to switch · 点击标签切换</div>
+
+  <div class="fbd-box">
+    <div class="fbd-tabs">
+      <button class="fbd-tab active" onclick="showFBD(event,'fbd-penetration')">Penetrating Power<span class="cn">穿透能力</span></button>
+      <button class="fbd-tab" onclick="showFBD(event,'fbd-deflection')">Deflection in Fields<span class="cn">场中偏转</span></button>
+      <button class="fbd-tab" onclick="showFBD(event,'fbd-halflife')">Half-Life Curve<span class="cn">半衰期曲线</span></button>
+      <button class="fbd-tab" onclick="showFBD(event,'fbd-rutherford')">Rutherford Experiment<span class="cn">卢瑟福实验</span></button>
+    </div>
+
+    <!-- PENETRATING POWER -->
+    <div class="fbd-diagram active" id="fbd-penetration">
+      <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;">
+        <defs>
+          <marker id="aRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#fb923c"/></marker>
+          <marker id="aBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#60a5fa"/></marker>
+          <marker id="aPurple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c084fc"/></marker>
+        </defs>
+        <!-- Source -->
+        <rect x="20" y="30" width="40" height="220" rx="6" fill="rgba(253,224,71,0.1)" stroke="#fde047" stroke-width="1.5"/>
+        <text x="40" y="148" fill="#fde047" font-size="10" font-family="Space Mono" text-anchor="middle" transform="rotate(-90,40,148)">SOURCE 放射源</text>
+
+        <!-- Barriers -->
+        <!-- Paper -->
+        <rect x="110" y="50" width="12" height="180" rx="2" fill="rgba(238,242,248,0.15)" stroke="rgba(238,242,248,0.4)" stroke-width="1"/>
+        <text x="116" y="242" fill="rgba(238,242,248,0.6)" font-size="9" font-family="Space Mono" text-anchor="middle">Paper</text>
+        <text x="116" y="253" fill="rgba(238,242,248,0.4)" font-size="8" font-family="Noto Sans SC" text-anchor="middle">纸</text>
+        <!-- Aluminium -->
+        <rect x="230" y="50" width="18" height="180" rx="2" fill="rgba(96,165,250,0.2)" stroke="rgba(96,165,250,0.5)" stroke-width="1"/>
+        <text x="239" y="242" fill="rgba(96,165,250,0.7)" font-size="9" font-family="Space Mono" text-anchor="middle">Al</text>
+        <text x="239" y="253" fill="rgba(96,165,250,0.4)" font-size="8" font-family="Noto Sans SC" text-anchor="middle">铝</text>
+        <!-- Lead -->
+        <rect x="360" y="50" width="30" height="180" rx="2" fill="rgba(192,132,252,0.2)" stroke="rgba(192,132,252,0.5)" stroke-width="1"/>
+        <text x="375" y="242" fill="rgba(192,132,252,0.7)" font-size="9" font-family="Space Mono" text-anchor="middle">Pb</text>
+        <text x="375" y="253" fill="rgba(192,132,252,0.4)" font-size="8" font-family="Noto Sans SC" text-anchor="middle">铅</text>
+
+        <!-- Alpha arrow — stopped at paper -->
+        <line x1="60" y1="80" x2="108" y2="80" stroke="#fb923c" stroke-width="2.5" marker-end="url(#aRed)"/>
+        <text x="65" y="72" fill="#fb923c" font-size="10" font-family="Space Mono">α</text>
+        <line x1="110" y1="80" x2="125" y2="80" stroke="#fb923c" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+        <text x="128" y="84" fill="rgba(251,146,60,0.5)" font-size="9" font-family="Space Mono">✗ stopped 被阻挡</text>
+
+        <!-- Beta arrow — stopped at aluminium -->
+        <line x1="60" y1="140" x2="228" y2="140" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#aBlue)"/>
+        <text x="65" y="132" fill="#60a5fa" font-size="10" font-family="Space Mono">β</text>
+        <line x1="248" y1="140" x2="270" y2="140" stroke="#60a5fa" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+        <text x="273" y="144" fill="rgba(96,165,250,0.5)" font-size="9" font-family="Space Mono">✗ stopped 被阻挡</text>
+
+        <!-- Gamma arrow — passes through lead (attenuated) -->
+        <line x1="60" y1="200" x2="358" y2="200" stroke="#c084fc" stroke-width="2.5" marker-end="url(#aPurple)"/>
+        <text x="65" y="192" fill="#c084fc" font-size="10" font-family="Space Mono">γ</text>
+        <line x1="390" y1="200" x2="530" y2="200" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.55" marker-end="url(#aPurple)"/>
+        <text x="395" y="216" fill="rgba(192,132,252,0.55)" font-size="9" font-family="Space Mono">reduced 减弱</text>
+
+        <text x="280" y="270" fill="rgba(238,242,248,0.35)" font-size="9" font-family="Space Mono" text-anchor="middle">→ increasing penetration 穿透力增强 →</text>
+      </svg>
+      <div class="fbd-info">
+        <div class="fbd-title">Penetrating Power &amp; Shielding 穿透能力与屏蔽</div>
+        <div class="fbd-rule">• Alpha (α): stopped by paper or a few cm of air — short range, very ionising 阿尔法：被纸张或几厘米空气阻挡</div>
+        <div class="fbd-rule">• Beta (β): stopped by a few mm of aluminium 贝塔：被几毫米铝板阻挡</div>
+        <div class="fbd-rule">• Gamma (γ): reduced by thick lead (several cm) or concrete — never completely stopped 伽马：被厚铅板减弱但无法完全阻挡</div>
+        <div class="fbd-rule" style="color:rgba(96,165,250,0.7)">• 电离能力与穿透能力成反比：穿透力越强，电离能力越弱。</div>
+      </div>
+    </div>
+
+    <!-- DEFLECTION IN FIELDS -->
+    <div class="fbd-diagram" id="fbd-deflection">
+      <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;">
+        <defs>
+          <marker id="aOrange2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#fb923c"/></marker>
+          <marker id="aBlue2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#60a5fa"/></marker>
+          <marker id="aPurple2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c084fc"/></marker>
+        </defs>
+        <!-- Electric field plates -->
+        <rect x="160" y="30" width="240" height="18" rx="3" fill="rgba(248,113,113,0.2)" stroke="#f87171" stroke-width="1.5"/>
+        <text x="280" y="44" fill="#f87171" font-size="10" font-family="Space Mono" text-anchor="middle">+ PLATE (positive) 正极板</text>
+        <rect x="160" y="252" width="240" height="18" rx="3" fill="rgba(96,165,250,0.2)" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="280" y="266" fill="#60a5fa" font-size="10" font-family="Space Mono" text-anchor="middle">− PLATE (negative) 负极板</text>
+
+        <!-- Source -->
+        <rect x="50" y="125" width="30" height="50" rx="5" fill="rgba(253,224,71,0.1)" stroke="#fde047" stroke-width="1.5"/>
+        <text x="65" y="158" fill="#fde047" font-size="9" font-family="Space Mono" text-anchor="middle">SRC</text>
+
+        <!-- Alpha — deflects toward negative plate (positive charge) -->
+        <path d="M80,150 L200,150 Q320,150 380,210" fill="none" stroke="#fb923c" stroke-width="2.5" marker-end="url(#aOrange2)"/>
+        <text x="85" y="143" fill="#fb923c" font-size="11" font-family="Space Mono">α (+2)</text>
+        <text x="360" y="225" fill="rgba(251,146,60,0.8)" font-size="9" font-family="Space Mono">→ −ve plate</text>
+
+        <!-- Beta — deflects toward positive plate (negative charge), more deflection -->
+        <path d="M80,150 L200,150 Q310,150 360,90" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#aBlue2)"/>
+        <text x="110" y="162" fill="#60a5fa" font-size="11" font-family="Space Mono">β (−1)</text>
+        <text x="363" y="85" fill="rgba(96,165,250,0.8)" font-size="9" font-family="Space Mono">→ +ve plate</text>
+
+        <!-- Gamma — straight through -->
+        <line x1="80" y1="150" x2="500" y2="150" stroke="#c084fc" stroke-width="2" stroke-dasharray="8,4" marker-end="url(#aPurple2)"/>
+        <text x="200" y="143" fill="#c084fc" font-size="11" font-family="Space Mono">γ (0)</text>
+        <text x="420" y="143" fill="rgba(192,132,252,0.7)" font-size="9" font-family="Space Mono">undeflected</text>
+
+        <text x="280" y="295" fill="rgba(238,242,248,0.35)" font-size="9" font-family="Space Mono" text-anchor="middle">Electric field between charged plates 带电极板间的电场</text>
+      </svg>
+      <div class="fbd-info">
+        <div class="fbd-title">Deflection in Electric and Magnetic Fields 在电场和磁场中的偏转</div>
+        <div class="fbd-rule">• Alpha (+2): deflected toward negative plate; less deflection than beta (heavier) α偏向负极板，偏转较β小（质量更大）</div>
+        <div class="fbd-rule">• Beta (−1): deflected toward positive plate; greater deflection (much lighter) β偏向正极板，偏转更大（质量小得多）</div>
+        <div class="fbd-rule">• Gamma (0): no charge — passes straight through unaffected γ无电荷，不受影响，直线穿过</div>
+        <div class="fbd-rule" style="color:rgba(96,165,250,0.7)">• 在磁场中，带电粒子同样发生偏转（使用左手定则/弗莱明定则）。伽马不偏转。</div>
+      </div>
+    </div>
+
+    <!-- HALF-LIFE CURVE -->
+    <div class="fbd-diagram" id="fbd-halflife">
+      <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;">
+        <!-- Axes -->
+        <line x1="70" y1="260" x2="530" y2="260" stroke="rgba(238,242,248,0.3)" stroke-width="1.5"/>
+        <line x1="70" y1="30" x2="70" y2="260" stroke="rgba(238,242,248,0.3)" stroke-width="1.5"/>
+        <text x="300" y="285" fill="rgba(238,242,248,0.5)" font-size="10" font-family="Space Mono" text-anchor="middle">Time (multiples of half-life) 时间（半衰期的倍数）</text>
+        <text x="20" y="148" fill="rgba(238,242,248,0.5)" font-size="10" font-family="Space Mono" text-anchor="middle" transform="rotate(-90,20,148)">Activity / Count Rate 活度/计数率</text>
+
+        <!-- Grid lines and labels -->
+        <line x1="70" y1="260" x2="70" y2="255" stroke="rgba(238,242,248,0.4)" stroke-width="1"/>
+        <text x="70" y="272" fill="rgba(238,242,248,0.5)" font-size="9" font-family="Space Mono" text-anchor="middle">0</text>
+        <line x1="185" y1="260" x2="185" y2="255" stroke="rgba(238,242,248,0.3)" stroke-width="1"/>
+        <text x="185" y="272" fill="rgba(238,242,248,0.5)" font-size="9" font-family="Space Mono" text-anchor="middle">1t½</text>
+        <line x1="300" y1="260" x2="300" y2="255" stroke="rgba(238,242,248,0.3)" stroke-width="1"/>
+        <text x="300" y="272" fill="rgba(238,242,248,0.5)" font-size="9" font-family="Space Mono" text-anchor="middle">2t½</text>
+        <line x1="415" y1="260" x2="415" y2="255" stroke="rgba(238,242,248,0.3)" stroke-width="1"/>
+        <text x="415" y="272" fill="rgba(238,242,248,0.5)" font-size="9" font-family="Space Mono" text-anchor="middle">3t½</text>
+        <line x1="530" y1="260" x2="530" y2="255" stroke="rgba(238,242,248,0.3)" stroke-width="1"/>
+        <text x="530" y="272" fill="rgba(238,242,248,0.5)" font-size="9" font-family="Space Mono" text-anchor="middle">4t½</text>
+
+        <!-- Y-axis labels -->
+        <text x="62" y="44" fill="rgba(238,242,248,0.5)" font-size="9" font-family="Space Mono" text-anchor="end">A₀</text>
+        <text x="62" y="151" fill="rgba(238,242,248,0.5)" font-size="9" font-family="Space Mono" text-anchor="end">½A₀</text>
+        <text x="62" y="205" fill="rgba(238,242,248,0.5)" font-size="9" font-family="Space Mono" text-anchor="end">¼A₀</text>
+
+        <!-- Dashed helper lines -->
+        <line x1="70" y1="148" x2="185" y2="148" stroke="rgba(253,224,71,0.3)" stroke-width="1" stroke-dasharray="5,4"/>
+        <line x1="185" y1="148" x2="185" y2="260" stroke="rgba(253,224,71,0.3)" stroke-width="1" stroke-dasharray="5,4"/>
+        <line x1="70" y1="204" x2="300" y2="204" stroke="rgba(253,224,71,0.2)" stroke-width="1" stroke-dasharray="5,4"/>
+        <line x1="300" y1="204" x2="300" y2="260" stroke="rgba(253,224,71,0.2)" stroke-width="1" stroke-dasharray="5,4"/>
+
+        <!-- Decay curve -->
+        <path d="M70,40 C120,40 135,148 185,148 C235,148 250,204 300,204 C350,204 365,232 415,232 C465,232 480,246 530,246"
+              fill="none" stroke="#c084fc" stroke-width="3"/>
+
+        <!-- Points -->
+        <circle cx="70" cy="40" r="5" fill="#c084fc"/>
+        <circle cx="185" cy="148" r="5" fill="#fde047"/>
+        <circle cx="300" cy="204" r="5" fill="#fde047"/>
+        <circle cx="415" cy="232" r="5" fill="#fde047"/>
+
+        <text x="185" y="138" fill="#fde047" font-size="9" font-family="Space Mono" text-anchor="middle">½</text>
+        <text x="300" y="194" fill="#fde047" font-size="9" font-family="Space Mono" text-anchor="middle">¼</text>
+        <text x="415" y="222" fill="#fde047" font-size="9" font-family="Space Mono" text-anchor="middle">⅛</text>
+      </svg>
+      <div class="fbd-info">
+        <div class="fbd-title">Half-Life Decay Curve 半衰期衰变曲线</div>
+        <div class="fbd-rule">• After 1 half-life: activity = ½ A₀ 经过1个半衰期：活度=½A₀</div>
+        <div class="fbd-rule">• After 2 half-lives: activity = ¼ A₀ 经过2个：活度=¼A₀</div>
+        <div class="fbd-rule">• After n half-lives: remaining = A₀ × (½)ⁿ 经过n个：剩余=A₀×(½)ⁿ</div>
+        <div class="fbd-rule" style="color:rgba(96,165,250,0.7)">• 曲线为指数衰减，永远不会降至零，但会趋近于零。</div>
+      </div>
+    </div>
+
+    <!-- RUTHERFORD EXPERIMENT -->
+    <div class="fbd-diagram" id="fbd-rutherford">
+      <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;">
+        <defs>
+          <marker id="aOr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#fb923c"/></marker>
+        </defs>
+        <!-- Gold foil -->
+        <rect x="265" y="30" width="10" height="220" rx="2" fill="rgba(253,224,71,0.2)" stroke="#fde047" stroke-width="2"/>
+        <text x="270" y="262" fill="#fde047" font-size="9" font-family="Space Mono" text-anchor="middle">Gold Foil 金箔</text>
+
+        <!-- Source -->
+        <rect x="20" y="120" width="35" height="40" rx="5" fill="rgba(251,146,60,0.1)" stroke="#fb923c" stroke-width="1.5"/>
+        <text x="37" y="144" fill="#fb923c" font-size="9" font-family="Space Mono" text-anchor="middle">α SRC</text>
+
+        <!-- Nucleus in centre of foil -->
+        <circle cx="270" cy="140" r="8" fill="rgba(248,113,113,0.5)" stroke="#f87171" stroke-width="2"/>
+        <text x="270" y="144" fill="#fff" font-size="8" font-family="Space Mono" text-anchor="middle">+</text>
+
+        <!-- MOST particles pass straight through -->
+        <line x1="55" y1="140" x2="263" y2="140" stroke="#fb923c" stroke-width="2" marker-end="url(#aOr3)"/>
+        <line x1="278" y1="140" x2="480" y2="140" stroke="#fb923c" stroke-width="2" marker-end="url(#aOr3)" opacity="0.7"/>
+        <text x="490" y="137" fill="rgba(251,146,60,0.7)" font-size="9" font-family="Space Mono">most 大多数</text>
+
+        <!-- Small deflection -->
+        <line x1="55" y1="120" x2="263" y2="120" stroke="#fb923c" stroke-width="1.5" opacity="0.7"/>
+        <path d="M278,132 Q350,90 420,70" fill="none" stroke="#fb923c" stroke-width="1.5" marker-end="url(#aOr3)" opacity="0.6"/>
+        <text x="425" y="67" fill="rgba(251,146,60,0.6)" font-size="9" font-family="Space Mono">some 少数</text>
+
+        <!-- Large deflection (back-scatter) — rare -->
+        <line x1="55" y1="100" x2="260" y2="135" stroke="#fde047" stroke-width="1.5" opacity="0.8"/>
+        <path d="M265,132 Q250,100 180,60" fill="none" stroke="#fde047" stroke-width="2" marker-end="url(#aOr3)" opacity="0.9" stroke-dasharray="6,3"/>
+        <text x="120" y="48" fill="rgba(253,224,71,0.9)" font-size="9" font-family="Space Mono">very few! 极少数！</text>
+
+        <!-- Labels -->
+        <text x="270" y="20" fill="rgba(238,242,248,0.5)" font-size="9" font-family="Space Mono" text-anchor="middle">← BEFORE │ AFTER →</text>
+      </svg>
+      <div class="fbd-info">
+        <div class="fbd-title">Rutherford's Gold Foil Experiment (1909) 卢瑟福金箔实验</div>
+        <div class="fbd-rule">• Most α particles passed straight through → atom is mostly empty space 大多数穿透→原子大部分是空的</div>
+        <div class="fbd-rule">• Some deflected at small angles → nucleus is positive, repels positive α 少数小角度偏转→原子核带正电</div>
+        <div class="fbd-rule">• Very few bounced back (>90°) → nucleus is tiny and very dense 极少数大角度反弹→原子核极小且非常致密</div>
+        <div class="fbd-rule" style="color:rgba(96,165,250,0.7)">• 这否定了汤姆森的"葡萄干布丁"模型，建立了核模型。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DECAY TABLE ══ -->
+<div class="section" id="section-decaytable">
+  <div class="section-title">Decay Types</div>
+  <div class="section-cn">衰变类型比较 — Comparison of α, β, γ and nuclear equations</div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:16px;overflow-x:auto;">
+    <table class="decay-table">
+      <thead>
+        <tr>
+          <th>Type 类型</th>
+          <th>Particle 粒子</th>
+          <th>Charge 电荷</th>
+          <th>Mass No. Δ 质量数变化</th>
+          <th>Atomic No. Δ 原子序数变化</th>
+          <th>Penetration 穿透</th>
+          <th>Ionisation 电离</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong class="alpha-cell">Alpha α</strong></td>
+          <td class="alpha-cell">He nucleus (2p + 2n)<br>氦核</td>
+          <td class="alpha-cell">+2</td>
+          <td class="alpha-cell">−4</td>
+          <td class="alpha-cell">−2</td>
+          <td>Paper / few cm air<br>纸/几厘米空气</td>
+          <td style="color:#4ade80">High 强</td>
+        </tr>
+        <tr>
+          <td><strong class="beta-cell">Beta β⁻</strong></td>
+          <td class="beta-cell">Fast electron<br>高速电子</td>
+          <td class="beta-cell">−1</td>
+          <td class="beta-cell">0</td>
+          <td class="beta-cell">+1</td>
+          <td>Few mm aluminium<br>几毫米铝</td>
+          <td style="color:#fde047">Medium 中</td>
+        </tr>
+        <tr>
+          <td><strong class="gamma-cell">Gamma γ</strong></td>
+          <td class="gamma-cell">EM wave<br>电磁波</td>
+          <td class="gamma-cell">0</td>
+          <td class="gamma-cell">0</td>
+          <td class="gamma-cell">0</td>
+          <td>Thick lead / concrete<br>厚铅/混凝土</td>
+          <td style="color:#f87171">Low 弱</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#f87171">Beta β⁺ <span class="ht-badge">HT</span></strong></td>
+          <td style="color:#f87171">Positron<br>正电子</td>
+          <td style="color:#f87171">+1</td>
+          <td style="color:#f87171">0</td>
+          <td style="color:#f87171">−1</td>
+          <td>Short range in matter<br>在物质中射程短</td>
+          <td style="color:#fde047">Medium 中</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:16px;">
+    <div style="font-family:'Space Mono',monospace;font-size:0.85rem;color:var(--f-yellow);margin-bottom:14px;">⚗️ Nuclear Equation Examples 核方程示例 <span class="ht-badge">HT</span></div>
+    <div style="font-size:0.82rem;color:rgba(238,242,248,0.75);line-height:2.2;">
+      <div style="padding:10px 14px;background:rgba(251,146,60,0.07);border-left:3px solid #fb923c;border-radius:0 6px 6px 0;margin-bottom:10px;">
+        <span style="color:#fb923c;font-family:'Space Mono',monospace;">α decay 阿尔法衰变:</span><br>
+        <span style="font-family:'Space Mono',monospace;">²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He</span><br>
+        <span style="font-size:0.75rem;color:rgba(251,146,60,0.65);">铀-238衰变为钍-234并释放阿尔法粒子（氦核）。质量数减4，原子序数减2。</span>
+      </div>
+      <div style="padding:10px 14px;background:rgba(96,165,250,0.07);border-left:3px solid #60a5fa;border-radius:0 6px 6px 0;margin-bottom:10px;">
+        <span style="color:#60a5fa;font-family:'Space Mono',monospace;">β⁻ decay 贝塔负衰变:</span><br>
+        <span style="font-family:'Space Mono',monospace;">¹⁴₆C → ¹⁴₇N + ⁰₋₁e</span><br>
+        <span style="font-size:0.75rem;color:rgba(96,165,250,0.65);">碳-14衰变为氮-14。中子→质子+电子。质量数不变，原子序数加1。</span>
+      </div>
+      <div style="padding:10px 14px;background:rgba(192,132,252,0.07);border-left:3px solid #c084fc;border-radius:0 6px 6px 0;margin-bottom:10px;">
+        <span style="color:#c084fc;font-family:'Space Mono',monospace;">γ emission 伽马辐射:</span><br>
+        <span style="font-family:'Space Mono',monospace;">Nucleus* → Nucleus + γ</span><br>
+        <span style="font-size:0.75rem;color:rgba(192,132,252,0.65);">激发态原子核释放能量，不改变质量数或原子序数。通常在α或β衰变后发生。</span>
+      </div>
+      <div style="padding:10px 14px;background:rgba(248,113,113,0.07);border-left:3px solid #f87171;border-radius:0 6px 6px 0;">
+        <span style="color:#f87171;font-family:'Space Mono',monospace;">β⁺ decay 贝塔正衰变 (HT):</span><br>
+        <span style="font-family:'Space Mono',monospace;">¹¹₆C → ¹¹₅B + ⁰₊₁e</span><br>
+        <span style="font-size:0.75rem;color:rgba(248,113,113,0.65);">质子→中子+正电子。质量数不变，原子序数减1。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EQUATIONS ══ -->
+<div class="section" id="section-equations">
+  <div class="section-title">Key Equations</div>
+  <div class="section-cn">关键公式 — <span style="color:var(--f-red)">RECALL</span> = must memorise · <span style="color:var(--f-green)">GIVEN</span> = provided in exam</div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.4.2.4</div>
+    <div class="eq-name">Count Rate / Activity after n Half-Lives <span class="eq-badge recall">RECALL</span></div>
+    <div class="eq-name-cn">经过n个半衰期后的计数率/活度</div>
+    <div class="eq-formula">A = A₀ × (½)ⁿ</div>
+    <div class="eq-vars">
+      <span>A</span> = activity or count rate after n half-lives (Bq or counts/s) 经n个半衰期后的活度或计数率<br>
+      <span>A₀</span> = initial activity or count rate 初始活度或计数率<br>
+      <span>n</span> = number of half-lives elapsed 经过的半衰期次数
+    </div>
+    <div class="worked-ex">
+      <div class="we-title">▸ WORKED EXAMPLE 解题示例</div>
+      <div class="we-body">
+        A source has an initial count rate of 800 counts/min. Its half-life is 3 years. What is the count rate after 9 years?<br>
+        <span class="step">Step 1:</span> n = 9 ÷ 3 = 3 half-lives<br>
+        <span class="step">Step 2:</span> A = 800 × (½)³ = 800 × ⅛ = <strong style="color:var(--f-teal)">100 counts/min</strong>
+      </div>
+      <div class="we-cn">放射源初始计数率800次/分，半衰期3年，9年后：n=3，A=800×(½)³=100次/分</div>
+    </div>
+  </div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.4.2.4</div>
+    <div class="eq-name">Determining Half-Life from a Graph <span class="eq-badge recall">RECALL</span></div>
+    <div class="eq-name-cn">从图表确定半衰期</div>
+    <div class="eq-formula">t½ = time for activity to halve</div>
+    <div class="eq-vars">
+      <span>Method:</span> Read the initial activity A₀. Find the time when activity = ½A₀. The difference is one half-life. Repeat for ½A₀ → ¼A₀ to check consistency.<br>
+      方法：读取初始活度A₀，找到活度=½A₀时的时间，差值即为半衰期。
+    </div>
+  </div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.4.3 (HT)</div>
+    <div class="eq-name">Nuclear Fission &amp; Fusion — Energy Release <span class="ht-badge">HT</span> <span class="eq-badge recall">RECALL</span></div>
+    <div class="eq-name-cn">核裂变与聚变——能量释放</div>
+    <div class="eq-formula">E = mc²</div>
+    <div class="eq-vars">
+      <span>E</span> = energy released (J) 释放的能量<br>
+      <span>m</span> = mass defect (kg) — the "missing" mass converted to energy 质量亏损<br>
+      <span>c</span> = speed of light = 3 × 10⁸ m/s 光速<br>
+      <span style="font-size:0.75rem;color:var(--muted)">Note: AQA GCSE uses the concept of mass defect qualitatively — full E=mc² calculations are not required at GCSE</span>
+    </div>
+  </div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.4.2.3 (HT)</div>
+    <div class="eq-name">Balancing Nuclear Equations <span class="ht-badge">HT</span> <span class="eq-badge recall">RECALL</span></div>
+    <div class="eq-name-cn">配平核方程</div>
+    <div class="eq-formula">Top: A₁ = A₂ + A₃ &nbsp;&nbsp; Bottom: Z₁ = Z₂ + Z₃</div>
+    <div class="eq-vars">
+      <span>Rule 1:</span> Mass numbers (top) must balance on both sides 质量数（上方）两边相等<br>
+      <span>Rule 2:</span> Atomic numbers (bottom) must balance on both sides 原子序数（下方）两边相等<br>
+      <span>Tip:</span> Identify the unknown particle by finding the differences 用差值找出未知粒子
+    </div>
+    <div class="worked-ex">
+      <div class="we-title">▸ WORKED EXAMPLE 解题示例</div>
+      <div class="we-body">
+        ²¹⁰₈₄Po → ²⁰⁶₈₂Pb + ?<br>
+        <span class="step">Top:</span> 210 = 206 + A₃ → A₃ = 4<br>
+        <span class="step">Bottom:</span> 84 = 82 + Z₃ → Z₃ = 2<br>
+        <span class="step">Answer:</span> ⁴₂He → <strong style="color:var(--f-teal)">Alpha particle 阿尔法粒子</strong>
+      </div>
+      <div class="we-cn">钋-210衰变：质量数210−206=4，原子序数84−82=2，故未知粒子为阿尔法粒子（氦核）。</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ GLOSSARY ══ -->
+<div class="section" id="section-glossary">
+  <div class="section-title">Glossary</div>
+  <div class="section-cn">词汇表 — Search by English, Chinese or definition · 用英文、中文或定义搜索</div>
+  <input class="search-box" id="glossarySearch" placeholder="Search terms... 搜索术语..." oninput="filterGlossary()">
+  <div style="overflow-x:auto;">
+    <table class="glossary-table">
+      <thead><tr><th>Term 术语</th><th>Chinese 中文</th><th>Definition 定义</th></tr></thead>
+      <tbody id="glossaryBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="section" id="section-quiz">
+  <div class="section-title">Quiz</div>
+  <div class="section-cn">测验 — Test your knowledge · 测试你的知识</div>
+  <div class="quiz-container">
+    <div id="quizActive">
+      <div class="quiz-progress">
+        <span class="progress-text" id="qProgress">Q1 / 12</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:8%"></div></div>
+        <span class="score-display" id="scoreDisplay">Score: 0</span>
+      </div>
+      <div class="question-box">
+        <div class="question-text" id="questionText"></div>
+        <div class="question-cn" id="questionCN"></div>
+      </div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question → 下一题</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div class="result-cn" id="resultCN"></div>
+      <button class="restart-btn" onclick="restartQuiz()">Try Again 再试一次</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+function showTab(e,id){
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  e.currentTarget.classList.add('active');
+  document.getElementById('section-'+id).classList.add('active');
+}
+
+function toggleCard(card){
+  card.classList.toggle('expanded');
+}
+
+function showFBD(e,id){
+  document.querySelectorAll('.fbd-tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.fbd-diagram').forEach(function(d){d.classList.remove('active');});
+  e.currentTarget.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+var glossaryData=[
+  {en:'Atom',cn:'原子',py:'yuán zǐ',def:'The smallest particle of an element that retains the chemical properties of that element. Contains a nucleus (protons + neutrons) surrounded by electrons.',defCN:'保留元素化学性质的最小粒子，由含质子和中子的原子核及周围电子组成。'},
+  {en:'Nucleus',cn:'原子核',py:'yuán zǐ hé',def:'The tiny, dense, positively charged centre of an atom containing protons and neutrons.',defCN:'原子中心极小、致密、带正电的部分，含有质子和中子。'},
+  {en:'Proton',cn:'质子',py:'zhì zǐ',def:'Positively charged particle in the nucleus. Charge = +1, relative mass = 1. The number of protons = atomic number.',defCN:'原子核中带正电的粒子。电荷=+1，相对质量=1。质子数=原子序数。'},
+  {en:'Neutron',cn:'中子',py:'zhōng zǐ',def:'Uncharged particle in the nucleus. Charge = 0, relative mass = 1.',defCN:'原子核中不带电的粒子。电荷=0，相对质量=1。'},
+  {en:'Electron',cn:'电子',py:'diàn zǐ',def:'Negatively charged particle orbiting the nucleus in shells. Charge = −1, relative mass ≈ 1/1836.',defCN:'在电子层中绕核运动的带负电粒子。电荷=−1，相对质量≈1/1836。'},
+  {en:'Atomic Number (Z)',cn:'原子序数',py:'yuán zǐ xù shù',def:'The number of protons in the nucleus. Defines the element. Also equals the number of electrons in a neutral atom.',defCN:'原子核中的质子数，决定元素的种类，也等于中性原子中的电子数。'},
+  {en:'Mass Number (A)',cn:'质量数',py:'zhì liàng shù',def:'Total number of protons and neutrons in the nucleus.',defCN:'原子核中质子和中子的总数。'},
+  {en:'Isotope',cn:'同位素',py:'tóng wèi sù',def:'Atoms of the same element with the same number of protons but different numbers of neutrons. Same chemical properties, different mass numbers.',defCN:'同一元素中质子数相同但中子数不同的原子，化学性质相同，质量数不同。'},
+  {en:'Radioactive Decay',cn:'放射性衰变',py:'fàng shè xìng shuāi biàn',def:'The spontaneous, random emission of radiation from an unstable nucleus to become more stable. Cannot be controlled or predicted.',defCN:'不稳定原子核自发、随机地发射辐射以变得更稳定，不可控制或预测。'},
+  {en:'Alpha (α) Particle',cn:'阿尔法粒子',py:'ā ěr fǎ lì zǐ',def:'A helium-4 nucleus (2 protons + 2 neutrons). Charge +2. Highly ionising, stopped by paper or a few cm of air.',defCN:'氦-4核（2个质子+2个中子），电荷+2，电离能力极强，被纸或几厘米空气阻挡。'},
+  {en:'Beta (β⁻) Particle',cn:'贝塔粒子',py:'bèi tǎ lì zǐ',def:'A fast-moving electron emitted from the nucleus when a neutron becomes a proton. Charge −1. Stopped by aluminium.',defCN:'中子转变为质子时从原子核射出的高速电子，电荷−1，被铝板阻挡。'},
+  {en:'Gamma (γ) Ray',cn:'伽马射线',py:'qié mǎ shè xiàn',def:'A high-frequency electromagnetic wave emitted from a nucleus. No mass, no charge. Most penetrating radiation, reduced by thick lead.',defCN:'从原子核发射的高频电磁波，无质量无电荷，穿透力最强，被厚铅板减弱。'},
+  {en:'Half-Life',cn:'半衰期',py:'bàn shuāi qī',def:'The time for half the radioactive nuclei in a sample (or the activity/count rate) to decay. Constant for a given isotope.',defCN:'样品中放射性核（或活度/计数率）减少一半所需的时间，对特定同位素恒定不变。'},
+  {en:'Activity',cn:'放射性活度',py:'fàng shè xìng huó dù',def:'The number of nuclear decays per second. Unit: Becquerel (Bq). 1 Bq = 1 decay per second.',defCN:'每秒发生核衰变的次数，单位：贝可勒尔（Bq），1 Bq=每秒1次衰变。'},
+  {en:'Count Rate',cn:'计数率',py:'jì shù lǜ',def:'The number of counts detected per second (or per minute) by a Geiger-Müller tube. Proportional to activity.',defCN:'盖革-穆勒管每秒（或每分钟）检测到的计数，与放射性活度成正比。'},
+  {en:'Irradiation',cn:'辐照',py:'fú zhào',def:'Exposure to ionising radiation from an external source. The danger stops when you move away from the source.',defCN:'来自外部放射源的电离辐射暴露，离开放射源后危险即停止。'},
+  {en:'Contamination',cn:'放射性污染',py:'fàng shè xìng wū rǎn',def:'Radioactive material deposited on or inside the body, continuing to irradiate from close range. Generally more dangerous than irradiation.',defCN:'放射性物质沉积在体表或体内，持续从近距离照射，通常比辐照更危险。'},
+  {en:'Background Radiation',cn:'本底辐射',py:'běn dǐ fú shè',def:'Low-level radiation from natural and man-made sources always present in the environment. Sources include radon gas, cosmic rays, medical uses, and rocks.',defCN:'环境中始终存在的天然和人为低剂量辐射，来源包括氡气、宇宙射线、医疗用途和岩石。'},
+  {en:'Ionisation',cn:'电离',py:'diàn lí',def:'The process of removing an electron from an atom, creating a charged ion. Alpha radiation is the most ionising; gamma is the least.',defCN:'从原子中移除电子形成带电离子的过程，阿尔法辐射电离能力最强，伽马最弱。'},
+  {en:'Nuclear Fission',cn:'核裂变',py:'hé liè biàn',def:'The splitting of a large nucleus (e.g. U-235) into two smaller nuclei and 2–3 neutrons, releasing energy. Can produce a chain reaction.',defCN:'大型原子核（如铀-235）分裂为两个较小原子核和2–3个中子并释放能量，可产生链式反应。'},
+  {en:'Nuclear Fusion',cn:'核聚变',py:'hé jù biàn',def:'The joining of two light nuclei to form a heavier nucleus, releasing energy. Powers stars. Requires very high temperatures.',defCN:'两个轻原子核结合形成更重原子核并释放能量，是恒星能量来源，需要极高温度。'},
+  {en:'Chain Reaction',cn:'链式反应',py:'liàn shì fǎn yìng',def:'In fission, the neutrons released by one fission trigger further fissions, which release more neutrons, creating a self-sustaining reaction.',defCN:'在裂变中，一次裂变释放的中子引发更多裂变，释放更多中子，形成自持反应。'},
+  {en:'Plum Pudding Model',cn:'葡萄干布丁模型',py:'pú tao gān bù dīng mó xíng',def:"Thomson's model (pre-1909): electrons embedded in a diffuse positive charge like raisins in a pudding. Replaced by the nuclear model after Rutherford's experiment.",defCN:'汤姆森模型（1909年前）：电子嵌入弥散正电荷中，像布丁中的葡萄干。卢瑟福实验后被核模型取代。'},
+  {en:'Becquerel (Bq)',cn:'贝可勒尔',py:'bèi kě lèi ěr',def:'The unit of radioactive activity. 1 Bq = 1 nuclear decay per second.',defCN:'放射性活度的单位，1 Bq=每秒1次核衰变。'},
+];
+
+function populateGlossary(data){document.getElementById('glossaryBody').innerHTML=data.map(function(item){return'<tr><td><div class="gl-en">'+item.en+'</div></td><td><div class="gl-cn">'+item.cn+'</div><div class="gl-py">'+item.py+'</div></td><td><div class="gl-def">'+item.def+'</div><div class="gl-def-cn">'+item.defCN+'</div></td></tr>';}).join('');}
+function filterGlossary(){var q=document.getElementById('glossarySearch').value.toLowerCase();populateGlossary(glossaryData.filter(function(item){return item.en.toLowerCase().includes(q)||item.cn.includes(q)||item.py.toLowerCase().includes(q)||item.def.toLowerCase().includes(q);}));}
+populateGlossary(glossaryData);
+
+var quizQuestions=[
+  {q:'What are the three types of nuclear radiation in order of increasing penetrating power?',qCN:'按穿透能力从小到大排列三种核辐射类型是什么？',
+   opts:[{t:'Alpha, Beta, Gamma α、β、γ',c:true},{t:'Gamma, Beta, Alpha γ、β、α',c:false},{t:'Beta, Alpha, Gamma β、α、γ',c:false},{t:'Gamma, Alpha, Beta γ、α、β',c:false}],
+   fb:'Alpha (stopped by paper) < Beta (stopped by aluminium) < Gamma (reduced by thick lead). Ionising power is the opposite: Alpha > Beta > Gamma.',fbCN:'阿尔法（纸阻挡）<贝塔（铝阻挡）<伽马（厚铅减弱）。电离能力相反：α>β>γ。'},
+
+  {q:'An alpha particle consists of:',qCN:'阿尔法粒子由什么组成？',
+   opts:[{t:'2 protons only 仅2个质子',c:false},{t:'2 protons and 2 neutrons 2个质子和2个中子',c:true},{t:'1 proton and 1 neutron 1个质子和1个中子',c:false},{t:'An electron 一个电子',c:false}],
+   fb:'An alpha particle is identical to a helium-4 nucleus: 2 protons + 2 neutrons. It has a charge of +2 and a relative mass of 4.',fbCN:'阿尔法粒子与氦-4核相同：2个质子+2个中子，电荷+2，相对质量4。'},
+
+  {q:'A radioactive source has an initial count rate of 640 counts/min. Its half-life is 2 hours. What is the count rate after 8 hours?',qCN:'放射源初始计数率640次/分，半衰期2小时，8小时后计数率是多少？',
+   opts:[{t:'320 counts/min',c:false},{t:'80 counts/min',c:false},{t:'40 counts/min 正确',c:true},{t:'160 counts/min',c:false}],
+   fb:'n = 8 ÷ 2 = 4 half-lives. Count rate = 640 × (½)⁴ = 640 ÷ 16 = 40 counts/min.',fbCN:'n=8÷2=4个半衰期，计数率=640×(½)⁴=640÷16=40次/分。'},
+
+  {q:'Which type of radiation is deflected towards the positive plate in an electric field?',qCN:'哪种辐射在电场中偏向正极板？',
+   opts:[{t:'Alpha α',c:false},{t:'Beta β',c:true},{t:'Gamma γ',c:false},{t:'Both alpha and beta 阿尔法和贝塔都是',c:false}],
+   fb:'Beta particles are fast-moving electrons (charge −1), so they are attracted to the positive plate. Alpha particles (+2) deflect toward the negative plate. Gamma has no charge and is undeflected.',fbCN:'贝塔粒子是高速电子（电荷−1），被正极板吸引。阿尔法（+2）偏向负极板。伽马无电荷不偏转。'},
+
+  {q:'What does radioactive decay produce that makes a nucleus more stable?',qCN:'放射性衰变产生什么使原子核更稳定？',
+   opts:[{t:'More neutrons 更多中子',c:false},{t:'Ionising radiation and/or new elements 电离辐射和/或新元素',c:true},{t:'More protons 更多质子',c:false},{t:'Heat only 只有热量',c:false}],
+   fb:'Radioactive decay emits ionising radiation (α, β, or γ). Alpha and beta decays also transform the nucleus into a different element (different atomic number). This releases excess energy to achieve stability.',fbCN:'放射性衰变发射电离辐射（α、β或γ）。阿尔法和贝塔衰变还将原子核转变为不同元素（不同原子序数）以达到稳定。'},
+
+  {q:'What is the key evidence from Rutherford\'s gold foil experiment that led to the nuclear model?',qCN:'卢瑟福金箔实验中证明核模型的关键证据是什么？',
+   opts:[{t:'All alpha particles bounced back 所有阿尔法粒子反弹',c:false},{t:'Alpha particles slowed down uniformly 阿尔法粒子均匀减速',c:false},{t:'A small number of alpha particles were deflected by large angles or bounced back 极少数阿尔法粒子大角度偏转或反弹',c:true},{t:'No alpha particles passed through 没有阿尔法粒子穿透',c:false}],
+   fb:'Most alpha particles passed through (atom is mostly empty space). Very few bounced back — this proved the atom contains a tiny, dense, positively-charged nucleus. This disproved Thomson\'s plum pudding model.',fbCN:'大多数阿尔法粒子穿透（原子大部分是空的）。极少数大角度反弹——证明原子含有极小、致密、带正电的原子核，否定了汤姆森模型。'},
+
+  {q:'What is the difference between irradiation and contamination?',qCN:'辐照和污染的区别是什么？',
+   opts:[{t:'They are the same thing 两者相同',c:false},{t:'Irradiation is from an external source and stops when you move away; contamination is when radioactive material is on/in the body 辐照来自外部，离开后停止；污染是放射性物质在体表/体内',c:true},{t:'Contamination only involves gamma 污染只涉及伽马',c:false},{t:'Irradiation is always more dangerous 辐照总是更危险',c:false}],
+   fb:'Irradiation = external source, stops when you move away. Contamination = radioactive material deposited on/in the body, continues to emit from close range. Contamination is generally more dangerous for the same dose because alpha (most ionising) can reach internal organs.',fbCN:'辐照=外部放射源，离开后停止。污染=放射性物质在体表/体内，持续从近距离辐射。相同剂量下污染通常更危险。'},
+
+  {q:'In beta-minus (β⁻) decay, what happens inside the nucleus?',qCN:'在贝塔负衰变（β⁻）中，原子核内发生了什么？',
+   opts:[{t:'A proton splits in two 质子一分为二',c:false},{t:'An electron is absorbed by a proton 电子被质子吸收',c:false},{t:'A neutron changes into a proton and an electron is emitted 中子转变为质子，并发射出电子',c:true},{t:'Two neutrons combine 两个中子合并',c:false}],
+   fb:'In β⁻ decay: neutron → proton + electron (+ antineutrino). The electron is emitted as the beta particle. The atomic number increases by 1; mass number stays the same.',fbCN:'在β⁻衰变中：中子→质子+电子（+反中微子）。电子作为贝塔粒子射出。原子序数加1，质量数不变。'},
+
+  {q:'Carbon-14 (¹⁴₆C) undergoes beta-minus decay. What is the daughter nucleus? (HT)',qCN:'碳-14（¹⁴₆C）发生贝塔负衰变，子核是什么？（高级）',
+   opts:[{t:'¹⁴₅B (Boron-14)',c:false},{t:'¹⁴₇N (Nitrogen-14) 正确',c:true},{t:'¹⁰₆C (Carbon-10)',c:false},{t:'¹⁴₈O (Oxygen-14)',c:false}],
+   fb:'In β⁻ decay: mass number unchanged (14), atomic number increases by 1 (6→7). Z=7 is Nitrogen. So the product is ¹⁴₇N.',fbCN:'β⁻衰变：质量数不变（14），原子序数加1（6→7）。Z=7是氮，故产物是¹⁴₇N（氮-14）。'},
+
+  {q:'Which nuclear process powers the Sun?',qCN:'哪种核过程为太阳提供能量？',
+   opts:[{t:'Nuclear fission 核裂变',c:false},{t:'Nuclear fusion 核聚变',c:true},{t:'Alpha decay 阿尔法衰变',c:false},{t:'Beta decay 贝塔衰变',c:false}],
+   fb:'Nuclear fusion powers stars including the Sun. Hydrogen nuclei (mainly deuterium and tritium) fuse to form helium, releasing enormous amounts of energy. Fusion requires very high temperatures (~10 million K).',fbCN:'核聚变为包括太阳在内的恒星提供能量。氢核（主要是氘和氚）聚变形成氦，释放巨大能量，需要约1000万K的高温。'},
+
+  {q:'A nucleus of ²³⁸₉₂U undergoes alpha decay. What are the mass number and atomic number of the daughter nucleus? (HT)',qCN:'铀-238（²³⁸₉₂U）发生阿尔法衰变，子核的质量数和原子序数是多少？（高级）',
+   opts:[{t:'A = 238, Z = 90',c:false},{t:'A = 234, Z = 90 正确',c:true},{t:'A = 234, Z = 92',c:false},{t:'A = 236, Z = 90',c:false}],
+   fb:'Alpha decay: mass number decreases by 4 (238−4=234), atomic number decreases by 2 (92−2=90). The daughter nucleus is Thorium-234 (²³⁴₉₀Th).',fbCN:'阿尔法衰变：质量数减4（238−4=234），原子序数减2（92−2=90），子核为钍-234（²³⁴₉₀Th）。'},
+
+  {q:'Why is radioactive decay described as "random and spontaneous"?',qCN:'为什么放射性衰变被描述为"随机且自发"？',
+   opts:[{t:'It only happens at high temperatures 只在高温下发生',c:false},{t:'It can be triggered by adding chemicals 可通过添加化学物质触发',c:false},{t:'You cannot predict which nucleus will decay next or when; it is not triggered by external factors 无法预测哪个原子核何时衰变；不受外部因素触发',c:true},{t:'It always happens at a fixed time 总在固定时间发生',c:false}],
+   fb:'"Random" means you cannot predict which individual nucleus will decay or when. "Spontaneous" means it is not triggered by external factors such as temperature, pressure, or chemical state — it happens of its own accord.',fbCN:'"随机"意味着无法预测哪个单个原子核何时衰变。"自发"意味着不受温度、压力或化学状态等外部因素触发，自行发生。'},
+];
+
+var currentQ=0,score=0,answered=false;
+function loadQuestion(){var q=quizQuestions[currentQ];document.getElementById('qProgress').textContent='Q'+(currentQ+1)+' / '+quizQuestions.length;document.getElementById('progressFill').style.width=(((currentQ+1)/quizQuestions.length)*100)+'%';document.getElementById('questionText').textContent=q.q;document.getElementById('questionCN').textContent=q.qCN;document.getElementById('feedbackBox').className='feedback-box';document.getElementById('feedbackBox').innerHTML='';document.getElementById('nextBtn').className='next-btn';answered=false;document.getElementById('optionsGrid').innerHTML=q.opts.map(function(opt,i){return'<button class="option-btn" onclick="selectAnswer(this,'+opt.c+','+i+')">'+opt.t+'</button>';}).join('');}
+function selectAnswer(btn,correct,idx){if(answered)return;answered=true;var q=quizQuestions[currentQ];document.querySelectorAll('.option-btn').forEach(function(b,i){b.disabled=true;if(quizQuestions[currentQ].opts[i].c)b.classList.add('correct');});var fb=document.getElementById('feedbackBox');if(correct){score++;btn.classList.add('correct');document.getElementById('scoreDisplay').textContent='Score: '+score;fb.className='feedback-box correct show';fb.innerHTML='&#10003; Correct! &#27491;&#30830;&#65281;<br><small>'+q.fb+'</small><br><small style="color:rgba(74,222,128,0.7)">'+q.fbCN+'</small>';}else{btn.classList.add('wrong');fb.className='feedback-box wrong show';fb.innerHTML='&#10007; Not quite. &#19981;&#22826;&#23545;&#12290;<br><small>'+q.fb+'</small><br><small style="color:rgba(248,113,113,0.7)">'+q.fbCN+'</small>';}document.getElementById('nextBtn').className='next-btn show';}
+function nextQuestion(){currentQ++;if(currentQ>=quizQuestions.length){showResult();}else{loadQuestion();}}
+function showResult(){document.getElementById('quizActive').style.display='none';var res=document.getElementById('quizResult');res.className='quiz-result show';var pct=Math.round((score/quizQuestions.length)*100);document.getElementById('resultScore').textContent=score+' / '+quizQuestions.length;var msg,cn;if(pct>=80){msg='Excellent! Outstanding work! &#127775;';cn='&#22826;&#26834;&#20102;&#65281;&#25104;&#32489;&#20511;&#31199;&#65281;';}else if(pct>=60){msg='Good effort! Keep revising. &#128077;';cn='&#24456;&#22909;&#65281;&#32487;&#32493;&#22797;&#32722;&#12290;';}else{msg='Keep practising! &#128170;';cn='&#32487;&#32493;&#32451;&#20064;&#65281;';}document.getElementById('resultMsg').innerHTML=msg;document.getElementById('resultCN').innerHTML=cn;}
+function restartQuiz(){currentQ=0;score=0;document.getElementById('scoreDisplay').textContent='Score: 0';document.getElementById('quizActive').style.display='block';document.getElementById('quizResult').className='quiz-result';loadQuestion();}
+loadQuestion();
+</script>
+</body>
+</html>
